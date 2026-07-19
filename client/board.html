@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowboard — Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="dot"></span> Flowboard</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Projects
+      </a>
+    </nav>
+    <div class="sidebar-user" id="sidebar-user-info"></div>
+  </aside>
+
+  <div class="main-area">
+    <div class="board-header">
+      <div class="board-header-left">
+        <div>
+          <h1 id="board-title">Loading...</h1>
+          <div class="board-progress" style="margin-top:8px;">
+            <div class="board-progress-fill" id="board-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="member-stack" id="member-stack"></div>
+        <button class="btn btn-secondary" id="manage-members-btn">+ Invite</button>
+        <div id="notif-mount"></div>
+      </div>
+    </div>
+
+    <div class="board-columns" id="board-columns">
+      <!-- To Do -->
+      <div class="column">
+        <div class="column-header">
+          <div class="column-title status-todo"><span class="status-dot"></span> To Do</div>
+          <span class="column-count" id="count-todo">0</span>
+        </div>
+        <div class="column-cards" data-status="todo" id="cards-todo"></div>
+        <button class="add-card-btn" data-status="todo">+ Add task</button>
+      </div>
+      <!-- In Progress -->
+      <div class="column">
+        <div class="column-header">
+          <div class="column-title status-in_progress"><span class="status-dot"></span> In Progress</div>
+          <span class="column-count" id="count-in_progress">0</span>
+        </div>
+        <div class="column-cards" data-status="in_progress" id="cards-in_progress"></div>
+        <button class="add-card-btn" data-status="in_progress">+ Add task</button>
+      </div>
+      <!-- Done -->
+      <div class="column">
+        <div class="column-header">
+          <div class="column-title status-done"><span class="status-dot"></span> Done</div>
+          <span class="column-count" id="count-done">0</span>
+        </div>
+        <div class="column-cards" data-status="done" id="cards-done"></div>
+        <button class="add-card-btn" data-status="done">+ Add task</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Create Task Modal -->
+<div class="modal-overlay" id="task-create-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>New task</h3>
+      <button class="modal-close" id="close-task-create">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="error-banner" id="task-create-error"></div>
+      <form id="task-create-form">
+        <div class="field">
+          <label for="new-task-title">Title</label>
+          <input type="text" id="new-task-title" required placeholder="e.g. Design login screen">
+        </div>
+        <div class="field">
+          <label for="new-task-desc">Description</label>
+          <textarea id="new-task-desc" placeholder="Add more detail..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="new-task-assignee">Assignee</label>
+            <select id="new-task-assignee"><option value="">Unassigned</option></select>
+          </div>
+          <div class="field">
+            <label for="new-task-priority">Priority</label>
+            <select id="new-task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-task-due">Due date (optional)</label>
+          <input type="date" id="new-task-due">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancel-task-create">Cancel</button>
+      <button class="btn btn-primary" id="submit-task-create">Create task</button>
+    </div>
+  </div>
+</div>
+
+<!-- Task Detail Modal -->
+<div class="modal-overlay" id="task-detail-modal">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <h3 id="detail-task-title">Task</h3>
+      <button class="modal-close" id="close-task-detail">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="task-detail-desc" id="detail-task-desc"></p>
+
+      <div class="task-detail-row">
+        <div class="task-detail-field">
+          <label>Assignee</label>
+          <select id="detail-assignee"></select>
+        </div>
+        <div class="task-detail-field">
+          <label>Priority</label>
+          <select id="detail-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="task-detail-field">
+          <label>Due date</label>
+          <input type="date" id="detail-due">
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-bottom: 6px;">
+        <button class="btn btn-danger" id="delete-task-btn" style="font-size:12px; padding:6px 12px;">Delete task</button>
+      </div>
+
+      <div class="comments-section">
+        <h4>Comments</h4>
+        <div id="comments-list"></div>
+        <div class="comment-input-row">
+          <input type="text" id="new-comment-input" placeholder="Write a comment...">
+          <button class="btn btn-primary" id="send-comment-btn">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Members Modal -->
+<div class="modal-overlay" id="members-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Project members</h3>
+      <button class="modal-close" id="close-members-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="members-list"></div>
+      <div class="error-banner" id="invite-error" style="margin-top:16px;"></div>
+      <div class="field" style="margin-top:16px;">
+        <label for="invite-email">Invite by email</label>
+        <div style="display:flex; gap:8px;">
+          <input type="email" id="invite-email" placeholder="teammate@example.com" style="flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:6px;">
+          <button class="btn btn-primary" id="invite-btn">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/socket-client.js"></script>
+<script src="js/app-common.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowboard — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="dot"></span> Flowboard</div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Projects
+      </a>
+    </nav>
+    <div class="sidebar-user" id="sidebar-user-info"></div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <h1>Your projects</h1>
+      <div class="topbar-actions" id="notif-mount"></div>
+    </header>
+
+    <div class="content-scroll">
+      <div class="dash-toolbar">
+        <div>
+          <p>Boards you own or collaborate on.</p>
+        </div>
+        <button class="btn btn-primary" id="new-project-btn">+ New project</button>
+      </div>
+
+      <div id="project-grid-mount">
+        <p class="loading-msg">Loading projects...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Project Modal -->
+<div class="modal-overlay" id="project-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Create a new project</h3>
+      <button class="modal-close" id="close-project-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="error-banner" id="project-error"></div>
+      <form id="project-form">
+        <div class="field">
+          <label for="project-name">Project name</label>
+          <input type="text" id="project-name" required placeholder="e.g. Mobile App Redesign">
+        </div>
+        <div class="field">
+          <label for="project-desc">Description (optional)</label>
+          <textarea id="project-desc" placeholder="What is this project about?"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancel-project-btn">Cancel</button>
+      <button class="btn btn-primary" id="submit-project-btn">Create project</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/socket-client.js"></script>
+<script src="js/app-common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
